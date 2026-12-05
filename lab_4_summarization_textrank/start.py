@@ -3,7 +3,12 @@ TextRank summarizer starter
 """
 
 # pylint:disable=unused-variable, unused-import, duplicate-code
-from lab_4_summarization_textrank.main import SentencePreprocessor, SentenceEncoder
+from lab_4_summarization_textrank.main import (
+    SentencePreprocessor,
+    SentenceEncoder,
+    TextGraph,
+    NaiveSummarizer
+)
 
 
 def main() -> None:
@@ -31,7 +36,21 @@ def main() -> None:
     for i in range(min(5, len(sentences))):
         print(f"предложение {i+1}: {sentences[i].get_encoded()}")
 
-    result = sentences
+    graph = TextGraph()
+    graph.build(sentences)
+
+    print(f"\nграф: {graph}")
+
+    summarizer = NaiveSummarizer(graph)
+
+    n = min(5, len(graph))
+    summary = summarizer.summarize(n)
+
+    print("\nкраткое содержание текста:")
+    print(summary)
+
+
+    result = summary
     assert result
 
 
