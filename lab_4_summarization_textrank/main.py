@@ -131,7 +131,9 @@ class Sentence:
         Args:
             encoded_sentence (EncodedSentence): Encoded sequence of integers.
         """
-        if not isinstance(encoded_sentence, Sequence) or not all(isinstance(x, int) for x in encoded_sentence):
+        if (not isinstance(encoded_sentence, Sequence) or not
+        all(isinstance(x, int) for x in encoded_sentence
+        )):
             raise IncorrectArgumentError('Incorrect input value')
 
         self._encoded = tuple(encoded_sentence)
@@ -143,7 +145,8 @@ class Sentence:
         Args:
             preprocessed_sentence (PreprocessedSentence): Preprocessed sequence of tokens.
         """
-        if not isinstance(preprocessed_sentence, Sequence) or not all(isinstance(x, str) for x in preprocessed_sentence):
+        if (not isinstance(preprocessed_sentence, Sequence)
+        or not all(isinstance(x, str) for x in preprocessed_sentence)):
             raise IncorrectArgumentError('Incorrect input value')
 
         self._preprocessed = tuple(preprocessed_sentence)
@@ -166,11 +169,16 @@ class SentencePreprocessor:
             stop_words (Sequence[str]): Insignificant words to remove from tokens.
             punctuation (Sequence[str]): Punctuation symbols to remove during text cleaning.
         """
-        if (not isinstance(stop_words, Sequence) or isinstance(stop_words, str) or
-            not all(isinstance(w, str) for w in stop_words) or
-            not isinstance(punctuation, Sequence) or isinstance(punctuation, str) or
-            not all(isinstance(p, str) for p in punctuation)):
-            raise IncorrectArgumentError('Incorrect input value')
+        is_stop_words_valid = (isinstance(stop_words, Sequence) and
+            not isinstance(stop_words, str) and
+            all(isinstance(w, str) for w in stop_words))
+
+        is_punctuation_valid = (isinstance(punctuation, Sequence) and
+            not isinstance(punctuation, str) and
+            all(isinstance(p, str) for p in punctuation))
+
+        if not is_stop_words_valid or not is_punctuation_valid:
+            raise IncorrectArgumentError("Incorrect input value")
 
         self._stop_words = tuple(stop_words)
         self._punctuation = tuple(punctuation)
@@ -182,7 +190,8 @@ class SentencePreprocessor:
         Returns:
             str: String representation of the preprocessor.
         """
-        return (f"SentencePreprocessor(stop_words={len(self._stop_words)}, punctuation={len(self._punctuation)})")
+        return (f"SentencePreprocessor(stop_words={len(self._stop_words)}, "
+                f"punctuation={len(self._punctuation)})")
 
     def _clean_and_tokenize(self, text: str) -> tuple[str, ...]:
         """
@@ -494,9 +503,9 @@ class TextGraph:
                 raise IncorrectArgumentError("Incorrect input value")
             self._add_vertex(sentence)
 
-        for i in range(len(self._vertices)):
-            for j in range(i + 1, len(self._vertices)):
-                self._add_edge(self._vertices[i], self._vertices[j])
+        for i, vertex1 in enumerate(self._vertices):
+            for vertex2 in self._vertices[i + 1:]:
+                self._add_edge(vertex1, vertex2)
 
     def calculate_inout_score(self, vertex: Sentence) -> int:
         """
