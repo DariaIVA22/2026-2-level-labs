@@ -7,7 +7,7 @@ from lab_4_summarization_textrank.main import (
     NaiveSummarizer,
     SentenceEncoder,
     SentencePreprocessor,
-    TextGraph
+    TextGraph,
 )
 
 
