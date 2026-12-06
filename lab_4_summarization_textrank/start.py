@@ -32,21 +32,21 @@ def main() -> None:
     encoder = SentenceEncoder()
     encoder.encode_sentences(sentences)
 
-    print('демонстрация id первых предложений:')
+    print('showing id of the first five sentences:')
     for i in range(min(5, len(sentences))):
-        print(f"предложение {i+1}: {sentences[i].get_encoded()}")
+        print(f"sentence {i+1}: {sentences[i].get_encoded()}")
 
     graph = TextGraph()
     graph.build(sentences)
 
-    print(f"\nграф: {graph}")
+    print(f"\ngraph: {graph}")
 
     summarizer = NaiveSummarizer(graph)
 
     n = min(5, len(graph))
     summary = summarizer.summarize(n)
 
-    print("\nкраткое содержание текста:")
+    print("\nsummary of the text:")
     print(summary)
 
 
