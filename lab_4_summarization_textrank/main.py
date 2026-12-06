@@ -243,7 +243,9 @@ class SentencePreprocessor:
         Returns:
             tuple[str, ...]: Sequence of tokens without stop words.
         """
-        if not isinstance(tokens, Sequence) or isinstance(tokens, str):
+        if (not isinstance(tokens, Sequence)
+            or isinstance(tokens, str)
+            or not all(isinstance(token, str) for token in tokens)):
             raise IncorrectArgumentError("Incorrect input value")
 
         stop_words_set = set(self._stop_words)
